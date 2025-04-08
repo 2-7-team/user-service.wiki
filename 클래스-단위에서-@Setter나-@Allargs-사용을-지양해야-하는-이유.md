@@ -53,7 +53,7 @@ id를 손쉽게 생성할 수 있게 되면서 준영속상태의 객체를 save
 - 이렇게 되면, 정확하게 어느 시점에 update 쿼리문이 나가는지 추적하기 어렵습니다.
 - 따라서 setter를 changeName이나 changeEmail과 같은 메소드 형태로 사용하는 것이 권장됩니다.
 
-### 결론 : 인적 오류 예방인가
+### 결론 : 인적 오류 예방
 
 
 ## 엔티티 클래스에 NoArgsConstructor가 반드시 필요한 이유
@@ -66,8 +66,14 @@ JPA는 DB로부터 값을 가져올 때, 기본 생성자로 빈 객체를 우�
 
 Lazy로 연관관계가 맺어있을 때, 연관 정보를 조회해올 때는 가상의 프록시 객체를 조회해 오도록 되어있는데, 이때 빈 객체 (Noargsconstructor)가 반드시 필요합니다.
 
-#### 그럼 NoArgsConstructor에 (PROTECTED) 가 붙는이유
+#### NoArgsConstructor에 (AccessLevel.PROTECTED) 가 붙는이유
 
+위와 같이 Lazy일 경우 프록시 객체를 조회해오는 과정에서, 프록시 객체는 조회해올 객체를 상속하는 자식 객체의 형태로 부모의 생성자를 호출하게 되는데,
 
+이 과정에서 AccessLevel 이 private인 경우에 비어있는 생성자 호출에 실패하므로 protected가 붙게 됩니다.
 
+ex) Team <-> Member 가 1: n 관계이고 Lazy 전략을 사용할 때
 
+Member를 조회시에 Team 객체는 가상의 프록시 객체로 조회하게 되는데, 이때 ProxyTeam extends Team 형태의 프록시 객체를 조회해 오게 됩니다.
+
+ProxyTeam 객체가 Team 의 noArgsConstructor 즉 빈 생성자를 호출해야 하는데, 생성자가 private인 경우 자식은 부모의 생성자에 접근 할 수 없게 되어 오류 발생합니다.
