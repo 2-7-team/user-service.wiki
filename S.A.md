@@ -17,7 +17,7 @@ https://www.notion.so/teamsparta/1cb2dc3ef514806aa389f8a738ece15b
 
 ## ERD
 
-<img src="https://github.com/user-attachments/assets/f9013879-0f8d-44c9-b3fc-1a684ec9859d" width="800"/>
+<img src="https://github.com/user-attachments/assets/d447996d-0089-49a3-beb1-d720b911281c" width="800"/>
 
 
 ## 인프라 설계도
