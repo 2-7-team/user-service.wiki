@@ -44,6 +44,12 @@ POSTMAN등으로 로컬에서 테스트 수행시에 다음과 같이 헤더에 
 X-User-Name                 
 X-User-Role                 
 
+X-User-Name은 username이 아닌 id가 들어갑니다. ( user-service 에서도 수정 필요 )
+
+추후 X-User-Id 로 변경 될 수 있음     (gateway도 수정 필요)
+
+
+
 예시)
 
 ![postman 테스트](https://github.com/user-attachments/assets/47f544fb-1601-461b-bd55-3ec92a67646c)
