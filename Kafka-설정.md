@@ -7,8 +7,13 @@ public class KafkaProducerConfig {
 
 	@Bean
 	public ProducerFactory<String, ReservationCreateAlertEvent> producerFactory() {
+
+                 @Value("${spring.kafka.bootstrap-servers}")
+	             private String address;
+
+
 		Map<String, Object> configProps = new HashMap<>();
-		configProps.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, "localhost:9092");  // kafka 실 서버 배포시 value 값으로 수정
+		configProps.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, address);  // kafka 실 서버 배포시 value 값으로 수정
 		configProps.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
 		configProps.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, JsonSerializer.class);
 
@@ -27,7 +32,7 @@ public class KafkaProducerConfig {
 
 ```java
   kafka:
-    bootstrap-servers: localhost:9092   //추후 value로
+    bootstrap-servers: 15.164.100.22:9092 //추후 value로
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
@@ -50,9 +55,13 @@ public class KafkaConsumerConfig {
 	@Bean
 	public ConsumerFactory<String, ReservationCreateAlertEvent> consumerFactory() {
 
+                 @Value("${spring.kafka.bootstrap-servers}")
+	             private String address;
+
+
 		Map<String, Object> configProps = new HashMap<>();
 
-		configProps.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "localhost:9092");  //실서버 배포 시 value로 수정
+		configProps.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, address);  //실서버 배포 시 value로 수정
   
 		configProps.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
 
@@ -81,7 +90,7 @@ public class KafkaConsumerConfig {
 
 ```java
   kafka:
-    bootstrap-servers: localhost:9092   //실 서버 배포시 수정
+    bootstrap-servers: 15.164.100.22:9092   //실 서버 배포시 수정
     consumer:
       key-serializer: org.apache.kafka.common.serialization.StringDeSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonDeSerializer
