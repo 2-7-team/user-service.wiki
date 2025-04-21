@@ -32,7 +32,7 @@ public class KafkaProducerConfig {
 
 ```java
   kafka:
-    bootstrap-servers: 15.164.100.22:9092 //추후 value로
+    bootstrap-servers: localhost:9092 //추후 value로
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
@@ -90,7 +90,7 @@ public class KafkaConsumerConfig {
 
 ```java
   kafka:
-    bootstrap-servers: 15.164.100.22:9092   
+    bootstrap-servers: localhost:9092   
     consumer:
       key-serializer: org.apache.kafka.common.serialization.StringDeSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonDeSerializer
