@@ -90,7 +90,7 @@ public class KafkaConsumerConfig {
 
 ```java
   kafka:
-    bootstrap-servers: 15.164.100.22:9092   //실 서버 배포시 수정
+    bootstrap-servers: 15.164.100.22:9092   
     consumer:
       key-serializer: org.apache.kafka.common.serialization.StringDeSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonDeSerializer
